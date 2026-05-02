@@ -1,0 +1,72 @@
+<div class="page">
+  <div class="page-header">
+    <h1>🏛️ Salles / logistique</h1>
+    <p>Occupation et disponibilité des infrastructures</p>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Total salles</div>
+      <div class="kpi-value">{{ salles.length }}</div>
+      <div class="kpi-badge blue">Toutes catégories</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Capacité totale</div>
+      <div class="kpi-value">{{ totalCapacite }}</div>
+      <div class="kpi-badge green">Places</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Amphithéâtres</div>
+      <div class="kpi-value">{{ salles | typeFilter:'amphitheatre' }}</div>
+      <div class="kpi-badge blue">Grandes salles</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Laboratoires</div>
+      <div class="kpi-value">{{ salles | typeFilter:'laboratoire' }}</div>
+      <div class="kpi-badge orange">Spécialisés</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Répartition par type</h2>
+    <div class="bar-chart">
+      @for (item of typeStats; track item.type) {
+      <div class="bar-row">
+        <div class="bar-label">{{ item.type }}</div>
+        <div class="bar-track">
+          <div class="bar-fill teal" [style.width.%]="(item.count / salles.length) * 100"></div>
+        </div>
+        <div class="bar-val">{{ item.count }}</div>
+      </div>
+      }
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Liste des salles</h2>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Code</th>
+          <th>Nom</th>
+          <th>Type</th>
+          <th>Capacité</th>
+          <th>Bâtiment</th>
+          <th>Équipements</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (s of salles; track s.id) {
+        <tr>
+          <td>{{ s.code }}</td>
+          <td>{{ s.nom }}</td>
+          <td><span class="badge" [class]="s.type">{{ s.type }}</span></td>
+          <td>{{ s.capacite }}</td>
+          <td>{{ s.batiment }}</td>
+          <td>{{ s.equipements }}</td>
+        </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

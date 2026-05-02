@@ -1,0 +1,53 @@
+<div class="header">
+  <div class="header-left">
+    <h2>UPES BI Dashboard</h2>
+  </div>
+
+  <div class="search-container">
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input
+        type="text"
+        placeholder="Rechercher un étudiant, enseignant..."
+        [(ngModel)]="recherche"
+        (input)="rechercherGlobal()"
+        (blur)="fermerResultats()"
+      />
+    </div>
+
+    @if (afficherResultats && resultats.length > 0) {
+    <div class="search-results">
+      @for (item of resultats; track item.id) {
+      <div class="result-item" (click)="selectionner(item)">
+        <span class="result-icon">
+          {{ item.type === 'etudiant' ? '🎓' : '👨‍🏫' }}
+        </span>
+        <div class="result-info">
+          <div class="result-nom">{{ item.nom }} {{ item.prenom }}</div>
+          <div class="result-detail">
+            {{ item.matricule }} —
+            {{ item.type === 'etudiant' ? item.filiere?.nom + ' ' + item.niveau : item.grade }}
+          </div>
+        </div>
+        <span class="result-type" [class]="item.type">
+          {{ item.type === 'etudiant' ? 'Étudiant' : 'Enseignant' }}
+        </span>
+      </div>
+      }
+    </div>
+    }
+
+    @if (afficherResultats && resultats.length === 0 && recherche.length >= 2) {
+    <div class="search-results">
+      <div class="no-result">Aucun résultat pour "{{ recherche }}"</div>
+    </div>
+    }
+  </div>
+
+  <div class="header-right">
+    <div class="user-info">
+      <span class="user-avatar">👤</span>
+      <span class="user-name">Admin UPES</span>
+    </div>
+  </div>
+</div>

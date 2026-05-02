@@ -1,0 +1,84 @@
+<div class="page">
+  <div class="page-header">
+    <h1>📊 Notes & taux de réussite</h1>
+    <p>Performances académiques par filière</p>
+  </div>
+
+  @if (stats) {
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Total étudiants</div>
+      <div class="kpi-value">{{ stats.total }}</div>
+      <div class="kpi-badge blue">Inscrits</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Taux de réussite</div>
+      <div class="kpi-value green">{{ getTauxReussite() }}%</div>
+      <div class="kpi-badge green">Global</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Taux d'abandon</div>
+      <div class="kpi-value red">{{ getTauxAbandon() }}%</div>
+      <div class="kpi-badge red">À surveiller</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Diplômés</div>
+      <div class="kpi-value blue">{{ stats.parStatut | statutFilter:'diplome' }}</div>
+      <div class="kpi-badge blue">Succès</div>
+    </div>
+  </div>
+
+  <div class="charts-grid">
+    <div class="card">
+      <h2>Répartition par statut</h2>
+      <div class="chart-container">
+        <canvas baseChart
+          [data]="pieData"
+          [options]="pieOptions"
+          type="pie">
+        </canvas>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Étudiants par filière</h2>
+      <div class="chart-container">
+        <canvas baseChart
+          [data]="barData"
+          [options]="barOptions"
+          type="bar">
+        </canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Détail par filière</h2>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Filière</th>
+          <th>Nombre</th>
+          <th>Pourcentage</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of stats.parFiliere; track item[0]) {
+        <tr>
+          <td>{{ item[0] }}</td>
+          <td>{{ item[1] }}</td>
+          <td>
+            <div class="progress">
+              <div class="progress-fill"
+                [style.width.%]="(item[1] / stats.total) * 100">
+              </div>
+              <span>{{ ((item[1] / stats.total) * 100) | number:'1.0-1' }}%</span>
+            </div>
+          </td>
+        </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  }
+</div>

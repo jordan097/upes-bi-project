@@ -1,0 +1,25 @@
+<nav class="sidebar">
+  <div class="sidebar-header">
+    <h2>UPES BI</h2>
+    <span>Dashboard universitaire</span>
+  </div>
+
+  <ul class="nav-list">
+    @for (item of navItems; track item.path) {
+    <li>
+      <a [routerLink]="item.path" routerLinkActive="active">
+        <span class="icon">{{ item.icon }}</span>
+        {{ item.label }}
+      </a>
+    </li>
+    }
+  </ul>
+
+  <div class="sidebar-footer">
+    <div class="datetime-box">
+      <div class="jour">{{ getJour() }}</div>
+      <div class="date">📅 {{ dateActuelle | date:'dd/MM/yyyy' }}</div>
+      <div class="time">🕐 {{ dateActuelle | date:'HH:mm:ss' }}</div>
+    </div>
+  </div>
+</nav>

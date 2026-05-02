@@ -1,0 +1,108 @@
+.page {
+  .page-header {
+    margin-bottom: 24px;
+    h1 { font-size: 24px; font-weight: 700; color: #1e293b; }
+    p { color: #64748b; margin-top: 4px; }
+  }
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.kpi-card {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+
+  .kpi-label { font-size: 13px; color: #64748b; margin-bottom: 8px; }
+  .kpi-value { font-size: 32px; font-weight: 700; color: #1e293b; }
+  .kpi-badge {
+    display: inline-block;
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 20px;
+    margin-top: 8px;
+    &.green { background: #dcfce7; color: #16a34a; }
+    &.blue { background: #dbeafe; color: #2563eb; }
+    &.orange { background: #fef3c7; color: #d97706; }
+  }
+}
+
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  margin-bottom: 24px;
+
+  h2 { font-size: 16px; font-weight: 600; color: #1e293b; margin-bottom: 16px; }
+}
+
+.bar-chart {
+  .bar-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+
+    .bar-label { width: 150px; font-size: 13px; color: #64748b; text-align: right; }
+    .bar-track {
+      flex: 1;
+      height: 16px;
+      background: #f1f5f9;
+      border-radius: 8px;
+      overflow: hidden;
+
+      .bar-fill {
+        height: 100%;
+        background: #0ea5e9;
+        border-radius: 8px;
+        transition: width 0.6s ease;
+        &.teal { background: #14b8a6; }
+      }
+    }
+    .bar-val { width: 40px; font-size: 13px; font-weight: 600; color: #1e293b; }
+  }
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+
+  th {
+    background: #f8fafc;
+    padding: 12px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 600;
+    color: #64748b;
+    text-transform: uppercase;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  td {
+    padding: 12px;
+    font-size: 14px;
+    color: #1e293b;
+    border-bottom: 1px solid #f1f5f9;
+  }
+
+  tr:hover td { background: #f8fafc; }
+
+  .badge {
+    padding: 3px 8px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    &.amphitheatre { background: #dbeafe; color: #2563eb; }
+    &.TD { background: #dcfce7; color: #16a34a; }
+    &.TP { background: #fef3c7; color: #d97706; }
+    &.laboratoire { background: #f3e8ff; color: #7c3aed; }
+    &.salle_reunion { background: #fee2e2; color: #dc2626; }
+  }
+}

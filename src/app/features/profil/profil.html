@@ -1,0 +1,77 @@
+<div class="page">
+  @if (etudiant) {
+  <div class="profil-header">
+    <button class="btn-retour" (click)="retour()">
+      ← Retour à la liste
+    </button>
+    <h1>Fiche étudiant</h1>
+  </div>
+
+  <div class="profil-grid">
+    <div class="card profil-card">
+      <div class="avatar">
+        {{ etudiant.prenom[0] }}{{ etudiant.nom[0] }}
+      </div>
+      <h2>{{ etudiant.prenom }} {{ etudiant.nom }}</h2>
+      <p class="matricule">{{ etudiant.matricule }}</p>
+      <span class="badge" [class]="etudiant.statut">{{ etudiant.statut }}</span>
+    </div>
+
+    <div class="card info-card">
+      <h2>Informations personnelles</h2>
+      <div class="info-grid">
+        <div class="info-item">
+          <div class="info-label">Nom complet</div>
+          <div class="info-value">{{ etudiant.prenom }} {{ etudiant.nom }}</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">Email</div>
+          <div class="info-value">{{ etudiant.email }}</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">Date de naissance</div>
+          <div class="info-value">{{ etudiant.dateNaissance | date:'dd/MM/yyyy' }} ({{ getAge() }} ans)</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">Sexe</div>
+          <div class="info-value">{{ etudiant.sexe === 'M' ? 'Masculin' : 'Féminin' }}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card info-card">
+      <h2>Informations académiques</h2>
+      <div class="info-grid">
+        <div class="info-item">
+          <div class="info-label">Filière</div>
+          <div class="info-value">{{ etudiant.filiere?.nom }}</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">Département</div>
+          <div class="info-value">{{ etudiant.filiere?.departement }}</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">Niveau</div>
+          <div class="info-value">{{ etudiant.niveau }}</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">Année d'inscription</div>
+          <div class="info-value">{{ etudiant.anneeInscription }}</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">Statut</div>
+          <div class="info-value">
+            <span class="badge" [class]="etudiant.statut">{{ etudiant.statut }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  }
+
+  @if (!etudiant) {
+  <div class="loading">
+    <span>⏳ Chargement...</span>
+  </div>
+  }
+</div>

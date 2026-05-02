@@ -1,0 +1,110 @@
+<div class="page">
+  <div class="page-header">
+    <h1>💰 Finances</h1>
+    <p>Budget et dépenses universitaires</p>
+    <div class="annee-selector">
+      @for (a of annees; track a) {
+      <button [class.active]="a === anneeSelectionnee" (click)="changerAnnee(a)">
+        {{ a }}
+      </button>
+      }
+    </div>
+  </div>
+
+  @if (bilan) {
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Total recettes</div>
+      <div class="kpi-value green">{{ bilan.totalRecettes | number:'1.0-0' }}</div>
+      <div class="kpi-badge green">DT</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Total dépenses</div>
+      <div class="kpi-value red">{{ bilan.totalDepenses | number:'1.0-0' }}</div>
+      <div class="kpi-badge red">DT</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Solde</div>
+      <div class="kpi-value" [class]="getSoldeClass()">{{ bilan.solde | number:'1.0-0' }}</div>
+      <div class="kpi-badge" [class]="getSoldeClass()">{{ bilan.solde >= 0 ? 'Excédent' : 'Déficit' }}</div>
+    </div>
+  </div>
+
+  <div class="charts-grid">
+    <div class="card">
+      <h2>Recettes par source</h2>
+      <div class="chart-container">
+        <canvas baseChart
+          [data]="pieRecettesData"
+          [options]="pieOptions"
+          type="pie">
+        </canvas>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Dépenses par poste</h2>
+      <div class="chart-container">
+        <canvas baseChart
+          [data]="pieDepensesData"
+          [options]="pieOptions"
+          type="pie">
+        </canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Comparaison recettes / dépenses</h2>
+    <div class="chart-container-large">
+      <canvas baseChart
+        [data]="barBilanData"
+        [options]="barOptions"
+        type="bar">
+      </canvas>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <h2>Recettes</h2>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Type</th>
+            <th>Montant (DT)</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (r of bilan.recettes; track r.id) {
+          <tr>
+            <td>{{ r.type }}</td>
+            <td class="amount green">{{ r.montant | number:'1.0-0' }}</td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>Dépenses</h2>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Type</th>
+            <th>Montant (DT)</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (d of bilan.depenses; track d.id) {
+          <tr>
+            <td>{{ d.type }}</td>
+            <td class="amount red">{{ d.montant | number:'1.0-0' }}</td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+  }
+</div>

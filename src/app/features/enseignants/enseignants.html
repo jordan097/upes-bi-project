@@ -1,0 +1,83 @@
+<div class="page">
+  <div class="page-header">
+    <h1>👨‍🏫 Données enseignants</h1>
+    <p>Corps enseignant et charge pédagogique</p>
+  </div>
+
+  @if (stats) {
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Total enseignants</div>
+      <div class="kpi-value">{{ stats.total }}</div>
+      <div class="kpi-badge blue">Tous grades</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Professeurs</div>
+      <div class="kpi-value">{{ getGrade('Professeur') }}</div>
+      <div class="kpi-badge green">Grade A</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Maîtres de conf.</div>
+      <div class="kpi-value">{{ getGrade('Maitre de conf') }}</div>
+      <div class="kpi-badge blue">Grade B</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Assistants</div>
+      <div class="kpi-value">{{ getGrade('Assistant') }}</div>
+      <div class="kpi-badge orange">Grade C</div>
+    </div>
+  </div>
+
+  <div class="charts-grid">
+    <div class="card">
+      <h2>Répartition par grade</h2>
+      <div class="chart-container">
+        <canvas baseChart
+          [data]="pieData"
+          [options]="pieOptions"
+          type="pie">
+        </canvas>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Enseignants par département</h2>
+      <div class="chart-container">
+        <canvas baseChart
+          [data]="barData"
+          [options]="barOptions"
+          type="bar">
+        </canvas>
+      </div>
+    </div>
+  </div>
+  }
+
+  <div class="card">
+    <h2>Liste des enseignants</h2>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Matricule</th>
+          <th>Nom</th>
+          <th>Prénom</th>
+          <th>Grade</th>
+          <th>Département</th>
+          <th>Statut</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (e of enseignants; track e.id) {
+        <tr>
+          <td>{{ e.matricule }}</td>
+          <td>{{ e.nom }}</td>
+          <td>{{ e.prenom }}</td>
+          <td>{{ e.grade }}</td>
+          <td>{{ e.departement }}</td>
+          <td><span class="badge" [class]="e.statut">{{ e.statut }}</span></td>
+        </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

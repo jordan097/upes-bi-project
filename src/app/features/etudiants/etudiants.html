@@ -1,0 +1,113 @@
+<div class="page">
+  <div class="page-header">
+    <h1>🎓 Données étudiants</h1>
+    <p>Inscriptions, réussite et abandons — année 2024/2025</p>
+  </div>
+
+  @if (stats) {
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Total inscrits</div>
+      <div class="kpi-value">{{ stats.total }}</div>
+      <div class="kpi-badge green">Tous statuts</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Inscrits actifs</div>
+      <div class="kpi-value">{{ getStatut('inscrit') }}</div>
+      <div class="kpi-badge green">En cours</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Diplômés</div>
+      <div class="kpi-value">{{ getStatut('diplome') }}</div>
+      <div class="kpi-badge blue">Succès</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Abandons</div>
+      <div class="kpi-value">{{ getStatut('abandonne') }}</div>
+      <div class="kpi-badge red">À surveiller</div>
+    </div>
+  </div>
+
+  <div class="charts-grid">
+    <div class="card">
+      <h2>Répartition par statut</h2>
+      <div class="chart-container">
+        <canvas baseChart [data]="pieData" [options]="pieOptions" type="pie"></canvas>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Évolution des inscriptions</h2>
+      <div class="chart-container">
+        <canvas baseChart [data]="lineData" [options]="lineOptions" type="line"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Inscriptions par filière</h2>
+    <div class="chart-container-large">
+      <canvas baseChart [data]="barData" [options]="barOptions" type="bar"></canvas>
+    </div>
+  </div>
+  }
+
+  <div class="card">
+    <h2>Liste des étudiants</h2>
+
+    <div class="filtres">
+      <select [(ngModel)]="filtreNiveau" (change)="appliquerFiltres()">
+        <option value="">Tous les niveaux</option>
+        @for (n of niveaux; track n) {
+        <option [value]="n">{{ n }}</option>
+        }
+      </select>
+
+      <select [(ngModel)]="filtreStatut" (change)="appliquerFiltres()">
+        <option value="">Tous les statuts</option>
+        @for (s of statuts; track s) {
+        <option [value]="s">{{ s }}</option>
+        }
+      </select>
+
+      <select [(ngModel)]="filtreFiliere" (change)="appliquerFiltres()">
+        <option value="">Toutes les filières</option>
+        @for (f of filieres; track f) {
+        <option [value]="f">{{ f }}</option>
+        }
+      </select>
+
+      <button class="btn-reset" (click)="reinitialiserFiltres()">
+        🔄 Réinitialiser
+      </button>
+
+      <span class="resultat">{{ etudiantsFiltres.length }} résultat(s)</span>
+    </div>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Matricule</th>
+          <th>Nom</th>
+          <th>Prénom</th>
+          <th>Filière</th>
+          <th>Niveau</th>
+          <th>Statut</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (e of etudiantsFiltres; track e.id) {
+        <tr (click)="voirProfil(e.id)" style="cursor:pointer">
+          <td>{{ e.matricule }}</td>
+          <td>{{ e.nom }}</td>
+          <td>{{ e.prenom }}</td>
+          <td>{{ e.filiere?.nom }}</td>
+          <td>{{ e.niveau }}</td>
+          <td><span class="badge" [class]="e.statut">{{ e.statut }}</span></td>
+          <td><button class="btn-profil">👁️ Voir profil</button></td>
+        </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>
